@@ -20,8 +20,10 @@ public class BaseEntity {
     @Id 
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
-    @CreatedDate 
+    @CreatedDate
+    @Column(updatable = false,name = "created_at")
     private LocalDateTime createdAt;
     @LastModifiedDate
+    @Column(name = "updated_at")
     private LocalDateTime updatedAt;
 }

@@ -1,6 +1,5 @@
 package com.ali.todos.entity;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -16,4 +15,9 @@ public class Todo extends BaseEntity {
     private String description;
     private  int priority;
     private boolean complete;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "owner_id" ,nullable = false)
+    private User owner;
+
 }
