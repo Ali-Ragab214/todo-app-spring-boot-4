@@ -1,5 +1,4 @@
 package com.ali.todos.entity;
-
 import jakarta.persistence.Embeddable;
 import jakarta.persistence.Entity;
 import lombok.AllArgsConstructor;
@@ -17,4 +16,5 @@ public class Authority implements GrantedAuthority {
     public @Nullable String getAuthority() {
         return authority;
     }
+
 }
