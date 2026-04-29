@@ -9,6 +9,7 @@ import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -39,7 +40,7 @@ return  new BCryptPasswordEncoder();
 
 //AuthenticationManager => validate User credentials and manage the authentication process. It is responsible for authenticating the user based on the provided credentials (e.g., username and password) and returning an Authentication object if the authentication is successful. By exposing it as a bean, we can inject it into other components (e.g., controllers or services) that require authentication functionality.
 @Bean
-    public AuthenticationManager authenticationManager(AuthenticationConfiguration config) throws Exception {
+    public AuthenticationManager authenticationManager(AuthenticationConfiguration config) {
         return config.getAuthenticationManager();
     }
 
@@ -58,12 +59,12 @@ return  new BCryptPasswordEncoder();
 
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) {
 
         http.authorizeHttpRequests(configurer ->
                 configurer
                         .requestMatchers(
-                                "/swagger-ui/**",
+                                "/api/auth/**","/swagger-ui/**",
                                 "/v3/api-docs/**",
                                 "/swagger-resources/**",
                                 "/webjars/**",
@@ -72,7 +73,7 @@ return  new BCryptPasswordEncoder();
                         .anyRequest().authenticated()
         );
 
-        http.csrf(csrf -> csrf.disable());
+        http.csrf(AbstractHttpConfigurer::disable);
 
         http.exceptionHandling(exceptionHandling ->
                 exceptionHandling.authenticationEntryPoint(authenticationEntryPoint())
